@@ -1,17 +1,108 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#1b1838" />
-    <title>Pulsegrid — The Daily Signal Puzzle</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preload" href="./fonts/ManusCC0-Bold.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./fonts/ManusCC0-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  </head>
-  <body>
-    <canvas id="game"></canvas>
-    <div id="ui"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b16" />
+  <meta name="description" content="Pulsegrid is a daily signal-sorting puzzle. Route the beam. Keep the streak." />
+  <title>Pulsegrid — The Daily Signal Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <div class="custom-cursor cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand magnetic" href="#top" data-magnetic aria-label="Pulsegrid home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>pulse<span>grid</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#play">Play today</a>
+        <a href="#loop">How it works</a>
+        <div class="nav-dropdown-wrap">
+          <button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-controls="about-menu">About <span class="chevron">⌄</span></button>
+          <div class="nav-dropdown" id="about-menu" hidden>
+            <a href="#signal">The signal</a>
+            <a href="#score">Your streak</a>
+            <a href="#submit">Hackathon notes</a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-cta magnetic" href="#play" data-magnetic>Play now <span>↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-pad" id="play">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="live-dot"></span> Meltdown Hacks · Daily game 001</div>
+        <h1>Route the<br /><em>signal.</em></h1>
+        <p class="hero-lede">A tiny logic puzzle for your big-brain break. Rotate the relays, light the receiver, and leave with a streak worth protecting.</p>
+        <div class="hero-actions">
+          <a class="button button-primary magnetic" data-magnetic href="#game-card">Enter today’s grid <span>↓</span></a>
+          <a class="text-link" href="#loop">Learn the loop <span>→</span></a>
+        </div>
+        <div class="hero-meta"><span>⏱ 90 sec avg.</span><span>◌ 1 puzzle / day</span><span>⌁ No sign-up</span></div>
+      </div>
+
+      <div class="game-card frosted reveal" id="game-card" data-tilt>
+        <div class="card-topline">
+          <span class="status-pill"><span class="status-dot"></span><span id="signal-status">SIGNAL LOST</span></span>
+          <span class="day-label" id="day-label">DAY 208 <b>·</b> 11 DEC 2026</span>
+        </div>
+        <div class="game-intro">
+          <div><p class="kicker">TODAY’S GRID</p><h2>Find the clean route.</h2></div>
+          <span class="turn-count" id="turn-count">00 turns</span>
+        </div>
+        <div class="board-frame">
+          <div class="board-glow" aria-hidden="true"></div>
+          <div class="game-board" id="game-board" role="grid" aria-label="Today's Pulsegrid puzzle"></div>
+          <div class="beam-readout"><span class="readout-dot"></span><span id="readout">Awaiting a connection...</span></div>
+        </div>
+        <div class="game-controls">
+          <div class="control-copy"><span class="tiny-label">HOW TO PLAY</span><span>Tap a relay to rotate it clockwise.</span></div>
+          <button class="icon-button magnetic" data-magnetic id="reset-button" type="button" aria-label="Reset today's puzzle" title="Reset puzzle">↺</button>
+        </div>
+        <div class="win-panel" id="win-panel" hidden>
+          <div class="win-burst" aria-hidden="true">✦</div>
+          <div><p class="kicker">ROUTE LOCKED</p><h3>Beautifully done.</h3><p id="win-copy">You found the clean signal in 00 turns.</p></div>
+          <button class="button button-small magnetic" data-magnetic id="share-button" type="button">Share result <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker-wrap" aria-label="Pulsegrid highlights"><div class="ticker"><span>FRESH EVERY DAY</span><i>✦</i><span>ONE CLEAN SIGNAL</span><i>✦</i><span>BUILT FOR STREAKS</span><i>✦</i><span>FRESH EVERY DAY</span><i>✦</i><span>ONE CLEAN SIGNAL</span><i>✦</i></div></section>
+
+    <section class="story section-pad" id="loop">
+      <div class="section-heading reveal"><div><span class="section-index">01 / THE LOOP</span><h2>Simple rules.<br /><span>Deep little clicks.</span></h2></div><p>Pulsegrid is built around the tiny joy of seeing a messy system snap into place. No tutorial dungeon. No inventory screen. Just you, the grid, and one fresh signal.</p></div>
+      <div class="loop-grid">
+        <article class="info-card frosted reveal" data-tilt><span class="card-number">01</span><div class="card-icon icon-rotate">↻</div><h3>Rotate the relays</h3><p>Every tile holds a fragment of the route. Tap to turn it clockwise and watch the signal search for a way through.</p><span class="card-foot">ONE INPUT · INSTANT FEEDBACK</span></article>
+        <article class="info-card frosted reveal" data-tilt><span class="card-number">02</span><div class="card-icon icon-pulse">◌</div><h3>Chase the clean line</h3><p>Connect the cyan source to the coral receiver. The glow tells you when you’re warm — the board tells you when you’re right.</p><span class="card-foot">READ THE LIGHT · TRUST THE GRID</span></article>
+        <article class="info-card frosted reveal" data-tilt><span class="card-number">03</span><div class="card-icon icon-flare">✦</div><h3>Come back tomorrow</h3><p>One hand-crafted puzzle lands every day. Protect your streak, compare your turns, and never get yesterday’s grid twice.</p><span class="card-foot">DAILY RESET · STREAK ON</span></article>
+      </div>
+    </section>
+
+    <section class="signal-section section-pad" id="signal">
+      <div class="signal-visual reveal" data-tilt><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="signal-core"><span>◌</span><small>THE<br />SIGNAL</small></div><div class="signal-tag tag-a">SOURCE / 01</div><div class="signal-tag tag-b">RECEIVER / 02</div><div class="signal-tag tag-c">GOOD VIBES / ∞</div></div>
+      <div class="signal-copy reveal"><span class="section-index">02 / A DAILY RITUAL</span><h2>A minute well<br /><em>spent.</em></h2><p>Designed to feel like opening a window, not another tab. Pulsegrid makes room for that satisfying little pause between “I should” and “I did.”</p><div class="quote-line"><span>“</span><p>The rare game that makes a blank space feel like an invitation.</p></div></div>
+    </section>
+
+    <section class="score-section section-pad" id="score">
+      <div class="score-header reveal"><div><span class="section-index">03 / THE NUMBERS</span><h2>Today’s <span>signal.</span></h2></div><span class="score-date" id="score-date">LIVE · 11 DEC 2026</span></div>
+      <div class="stats-grid reveal"><div class="stat-card frosted"><span class="stat-label">YOUR STREAK</span><strong id="streak-stat">01</strong><span class="stat-sub">days connected</span><span class="stat-spark">↗ keep it alive</span></div><div class="stat-card frosted accent-card"><span class="stat-label">TODAY’S TEMPO</span><strong>01:24</strong><span class="stat-sub">average solve</span><span class="stat-spark">↘ 8% faster than yesterday</span></div><div class="stat-card frosted"><span class="stat-label">SIGNALS CAUGHT</span><strong id="caught-stat">0,842</strong><span class="stat-sub">players worldwide</span><span class="stat-spark">✦ and counting</span></div></div>
+      <div class="leaderboard frosted reveal"><div class="leaderboard-title"><div><span class="section-index">THE FLOW STATE</span><h3>Early receivers</h3></div><span class="live-badge"><span class="live-dot"></span> LIVE</span></div><div class="leader-list"><div class="leader-row leader-head"><span>RANK</span><span>PLAYER</span><span>TURNS</span><span>TIME</span></div><div class="leader-row"><b>01</b><span class="player"><i class="avatar avatar-violet">A</i> alexsignal <small>just now</small></span><strong>06</strong><span>00:38</span></div><div class="leader-row"><b>02</b><span class="player"><i class="avatar avatar-lime">M</i> minute_maker <small>2m ago</small></span><strong>07</strong><span>00:44</span></div><div class="leader-row"><b>03</b><span class="player"><i class="avatar avatar-coral">R</i> relayrunner <small>5m ago</small></span><strong>08</strong><span>00:51</span></div><div class="leader-row"><b>04</b><span class="player"><i class="avatar avatar-cyan">S</i> softreset <small>8m ago</small></span><strong>09</strong><span>01:02</span></div></div></div>
+    </section>
+
+    <section class="submit-section section-pad" id="submit"><div class="submit-panel reveal"><div class="submit-orb" aria-hidden="true"></div><div class="submit-copy"><span class="section-index">BUILT FOR MELTDOWN HACKS</span><h2>Find the signal.<br /><em>Share the spark.</em></h2><p>Pulsegrid is a fully playable daily-game prototype with a deterministic challenge loop, no account wall, and enough polish to make the first click feel like an invitation.</p><div class="submit-actions"><a class="button button-primary magnetic" data-magnetic href="#game-card">Play the prototype <span>↗</span></a><a class="button button-ghost magnetic" data-magnetic href="#top">Back to top <span>↑</span></a></div></div><div class="submit-mark"><span>MG</span><small>2026<br />MELTDOWN<br />HACKS</small></div></div></section>
+  </main>
+
+  <footer class="site-footer section-pad"><div class="footer-top"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>pulse<span>grid</span></span></a><p>A daily signal for your curious side.</p><div class="footer-links"><a href="#play">Play</a><a href="#loop">Rules</a><a href="#submit">About</a></div></div><div class="footer-bottom"><span>© 2026 PULSEGRID / MADE FOR MELTDOWN HACKS</span><span>NO SIGNAL? <a href="#play">RESET ↺</a></span></div></footer>
+
+  <script src="app.js"></script>
+</body>
 </html>
